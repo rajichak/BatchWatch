@@ -1,0 +1,8 @@
+INFO  Job 'dailyPayrollSync' started
+WARNING Record 2 skipped: missing amount
+WARNING Record 3 skipped: could not convert string to float: '12,50O'
+ERROR DB write failed (retry 1/3): ORA-12541: TNS:no listener
+ERROR DB write failed (retry 2/3): ORA-12541: TNS:no listener
+ERROR DB write failed (retry 3/3): ORA-12541: TNS:no listener
+CRITICAL Step 'loadEmployees' FAILED after 3 retries
+ERROR Job FAILED read=4 ok=2 skipped=2
