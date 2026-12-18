@@ -4,7 +4,7 @@
 <title>BatchWatch</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
 <body><main>
 <header><p class="tag">BATCH JOB TRIAGE</p><h1>BatchWatch</h1>
-<p>Find the likely cause of a Java batch-job failure and the next check to make.</p></header>
+<p>Diagnose batch-job logs, Python tracebacks and supported source errors.</p></header>
 <section class="card" aria-label="Log input">
 <form id="form">
 <p class="tag">1. CHOOSE A FILE OR PASTE TEXT</p>
@@ -14,7 +14,7 @@
 <label for="kind">Analysis type</label>
 <select id="kind"><option value="auto">Auto-detect</option><option value="log">Job log / traceback</option><option value="python">Python source</option></select>
 <label for="log">File contents or pasted text</label>
-<p class="hint" id="hint">Remove private data before choosing a file or pasting. Python source is checked for syntax, not run.</p>
+<p class="hint" id="hint">Remove private data before uploading. Python syntax and supported expressions are analyzed without running the program.</p>
 <textarea id="log" name="log" rows="7" aria-describedby="hint" required placeholder="Example: ERROR java.io.FileNotFoundException: orders.csv"></textarea>
 <div class="actions"><button id="submit" type="submit">Analyze</button></div>
 <p class="hint">Or try a built-in sample (optional):</p><div id="samples" class="samples" aria-label="Try sample logs"></div></form>
@@ -22,6 +22,7 @@
 </section>
 <section class="card" id="result" aria-live="polite" hidden>
 <p id="status" class="badge"></p><h2 id="cause"></h2>
+<p id="prediction-note" class="prediction-note" hidden>Static source prediction. Use the actual traceback to confirm the runtime outcome.</p>
 <div id="evidence-block"><h3>Error details / supporting lines</h3><pre id="evidence"></pre></div><div id="generic-next"><h3>Next check</h3><p id="next"></p></div>
 <div id="runtime-preview" hidden>
 <h3>Expected runtime behavior</h3><p id="runtime-summary"></p>
@@ -32,5 +33,5 @@
 <div id="batch-failure-preview" hidden><h3>Expected batch job failure</h3><p id="batch-failure-summary"></p><ol id="batch-failure-steps"></ol><p id="batch-failure-note"></p></div>
 <div id="priority" hidden><h3>What to check first</h3><ol id="priority-checks"></ol></div><div id="correction" hidden><h3 id="correction-heading">Suggested correction</h3><pre id="correction-code"></pre></div><div id="related" hidden><h3>Other log findings</h3><ul id="observations"></ul></div><div id="generic-checklist"><h3>Verify and fix</h3><ol id="checklist"></ol></div>
 </section>
-<footer>BatchWatch v0.9 · Rule-based triage. Logs are processed in memory and not saved by BatchWatch.</footer>
+<footer>BatchWatch v0.10 · Rule-based triage. Logs are processed in memory and not saved by BatchWatch.</footer>
 </main></body></html>

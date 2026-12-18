@@ -27,6 +27,28 @@ def value(node, names):
         return node.value
     if isinstance(node, ast.Name) and node.id in names:
         return names[node.id]
+    if isinstance(node, (ast.List, ast.Tuple, ast.Dict)):
+        try:
+            return ast.literal_eval(node)
+        except (ValueError, TypeError):
+            raise Unsupported
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        operand = value(node.operand, names)
+        if type(operand) in (int, float):
+            return -operand
+    if isinstance(node, ast.Subscript):
+        container = value(node.value, names)
+        key = value(node.slice, names)
+        if type(container) in (dict, list, tuple, str) and type(key) in (str, int):
+            return container[key]
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Div, ast.Add)):
+        left, right = value(node.left, names), value(node.right, names)
+        if type(left) in (int, float, bool) and type(right) in (int, float, bool):
+            return left / right if isinstance(node.op, ast.Div) else left + right
+        if isinstance(node.op, ast.Add) and type(left) in (int, float, str) and type(right) in (int, float, str):
+            if type(left) is str and type(right) is str and len(left) + len(right) > 4096:
+                raise Unsupported
+            return left + right
     if isinstance(node, ast.JoinedStr):
         parts = []
         for part in node.values:
@@ -71,6 +93,9 @@ def preview(tree):
                     lines.append(" ".join(parts) + "\n")
                     continue
             return None
+    except (ZeroDivisionError, KeyError, IndexError, TypeError) as error:
+        return {"runtimeError": {"type": type(error).__name__, "message": str(error),
+                                 "line": stmt.lineno, "stdout": "".join(lines)}}
     except (Unsupported, OverflowError, ValueError, RecursionError):
         return None
     return {"stdout": "".join(lines), "exitCode": 0}
@@ -137,7 +162,9 @@ def main():
     else:
         tree = ast.parse(source)
         output = preview(tree)
-        print(json.dumps({"ok": True, "outputPreview": output,
+        runtime_error = output.get("runtimeError") if output else None
+        print(json.dumps({"ok": True, "outputPreview": output if not runtime_error else None,
+                          "runtimeError": runtime_error,
                           "example": identify_example(tree) if output is None else None}))
 
 

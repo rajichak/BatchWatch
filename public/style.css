@@ -6,6 +6,10 @@
 #priority-checks{padding-inline-start:1.55rem}#priority-checks li{padding-inline-start:.25rem;margin:.65rem 0}#priority-checks p{margin:.2rem 0}.check-evidence{white-space:pre-wrap;overflow-wrap:anywhere;color:#4d5e76;font-size:.85rem}
 
 .table-scroll{overflow-x:auto}
+.prediction-note{padding:.65rem .85rem;border-left:3px solid #b7791f;background:#fff5db;color:#714812;border-radius:.25rem}
+#result h3{margin-top:1.2rem}
+#priority-checks li{padding:.65rem .75rem;border:1px solid #dce5f2;border-radius:.5rem}
+#priority-checks li:first-child{border-color:#8ca6d5;background:#f5f8ff}
 #runtime-preview table{width:100%;border-collapse:collapse;font-size:.9rem}
 #runtime-preview th,#runtime-preview td{padding:.5rem;text-align:left;vertical-align:top;border-bottom:1px solid #dce5f2}
 #runtime-preview th{background:#f3f6fa}

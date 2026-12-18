@@ -18,7 +18,7 @@ Open http://localhost:3001. Stop any older BatchWatch instance on port 3001 firs
 
 - Choose a UTF-8 .log or .txt for job log analysis; BatchWatch shows the matched line, likely cause, and checks to make. Try examples/python-runtime.log.
 - Choose a .py for syntax checking. Python 3 must be installed on the same computer as BatchWatch. Try examples/python-syntax-error.py to see a correction for a missing colon. For the bundled examples/03_error_types.py, BatchWatch also displays a source-based preview of the outcome for each argument. Python uploads are never run.
-- A syntax check does not detect runtime errors. Paste or select a traceback instead. Ordinary text without an error or job outcome is Unclear.
+- Source analysis previews supported straight-line literal expressions and detects some predictable runtime errors, including division by zero, missing dictionary keys, invalid indexes, and incompatible addition. Other runtime behavior requires the actual traceback. Ordinary text without an error or job outcome is Unclear.
 - Max input: 48 KB. Files are read into the form and sent to the BatchWatch server only when you click Analyze. Local mode is the default and recommended for files you don't intend to share.
 
 ## Database retry demo
@@ -36,6 +36,11 @@ When using your own trusted sample, diagnose its output, not the Python statemen
 | Timeout followed by `INFO JOB billing SUCCEEDED` | Recovered | Shows the error and successful outcome |
 | `ERROR VendorException: E-893` | Failed | Unknown cause |
 | Informational line without an outcome | Unclear | Requests more context |
+| `KeyError: 'amount'` | Failed | Missing dictionary key |
+| `IndexError: list index out of range` | Failed | Sequence index out of range |
+| `ModuleNotFoundError: No module named 'example'` | Failed | Python import failed |
+
+Run `npm test` to check targeted log and Python source cases plus 100 reproducible randomized log scenarios (seed 417). Python 3 is required for the source checks.
 
 Paste lines in time order from **one job or retry chain**. BatchWatch uses narrow text rules and suggests checks; it does not prove root cause or rerun jobs. It does not save pasted text. Use synthetic or redacted logs, especially in a public demo.
 

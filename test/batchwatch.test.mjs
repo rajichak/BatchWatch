@@ -230,6 +230,18 @@ test("database guidance prioritizes the blocking connection and ties each check 
   assert.match(priorityChecks[2].evidence, /Record 3 skipped/);
   assert.match(priorityChecks[2].detail, /numeric format/);
 });
+
+test("timestamped payroll records preserve raw evidence, retries and skipped warnings", () => {
+  const lines = samples.database.log.trim().split(/\r?\n/).map(line =>
+    line.replace(/^(\w+)\s+/, "2026-12-18 10:00:00,123 $1 [batch.payroll] "));
+  const result = triage(lines.join("\n"));
+  assert.equal(result.status, "Failed");
+  assert.equal(result.cause, "ORA-12541: Oracle listener unavailable");
+  assert.equal(result.evidence[0], lines[5]);
+  assert.equal(result.evidence[1], lines[7]);
+  assert.match(result.priorityChecks[1].evidence, /3 retries/);
+  assert.equal(result.priorityChecks[2].evidence, lines.slice(1, 3).join("\n"));
+});
 test("database guidance does not invent retries or row warnings", () => {
   const { priorityChecks } = triage("ERROR ORA-12541");
   assert.equal(priorityChecks.length, 2);

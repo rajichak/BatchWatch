@@ -78,6 +78,7 @@ form.addEventListener("submit", async event => {
     $("status").textContent = data.status;
     $("status").dataset.status = data.status;
     $("cause").textContent = data.cause;
+    $("prediction-note").hidden = !data.runtimePrediction;
     let evidence = data.evidence.join("\n") || "No matching line found.";
     if (data.errorLine) evidence = "Input line " + data.errorLine + ": " + evidence;
     $("evidence").textContent = evidence;
