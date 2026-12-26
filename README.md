@@ -1,10 +1,10 @@
 # BatchWatch
 
-One-screen batch-job triage for Java logs. Paste one job log or an error code. See the job status, likely cause, supporting line, and a **Verify and fix** checklist. The checklist suggests actions; the app does not change files or rerun jobs. This starter runs locally without an API key, database, or npm dependencies.
+One-screen batch-job triage for Java logs. Paste one job log or an error code. See the job status, likely cause, supporting line, and a **Verify and fix** checklist. The checklist suggests actions; the app does not change files or rerun jobs. The runnable v0.10 prototype works locally without an API key, database, or npm dependencies.
 
 ## Run in Windows PowerShell
 
-Extract the ZIP, then open PowerShell inside the extracted `BatchWatch` folder. Use Node.js 22 or newer.
+Extract the ZIP or clone the public [BatchWatch repository](https://github.com/rajichak/BatchWatch), then open PowerShell inside the `BatchWatch` folder. Use Node.js 22 or newer.
 
 ```powershell
 $env:PORT = "3001"
@@ -44,6 +44,6 @@ Run `npm test` to check targeted log and Python source cases plus 100 reproducib
 
 Paste lines in time order from **one job or retry chain**. BatchWatch uses narrow text rules and suggests checks; it does not prove root cause or rerun jobs. It does not save pasted text. Use synthetic or redacted logs, especially in a public demo.
 
-## Hackathon next steps
+## Build with Codex: submission and engineering evidence
 
-This ZIP is a starter, not a published repository or completed evidence pack. If your workshop permits using starter code, record your own Codex sessions and changes honestly. Use the official stage names and keep the public repository free of real logs, credentials, and private transcripts. The included workflow is configured to run tests on GitHub after you publish the repo; it has not run there yet.
+BatchWatch v0.10 is published in the [public GitHub repository](https://github.com/rajichak/BatchWatch). The [Codex evidence pack](docs/evidence-pack.md) documents the eight lifecycle stages, recorded model and reasoning effort, changes, and test evidence. The [GitHub Actions workflow](.github/workflows/test.yml) runs automated tests on pushes and pull requests; the verified evidence pack records 136 passing tests. All example logs are synthetic; do not include real credentials or private logs. The runnable source archive can be extracted and tested using the instructions above.
